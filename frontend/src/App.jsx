@@ -174,12 +174,12 @@ function App() {
       console.log("Text sent to FastAPI:", text);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/generate",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+  `${import.meta.env.VITE_API_URL}/api/generate`,
+  {
+    method: "POST",
+    body: formData,
+  }
+);
 
       if (!response.ok) {
         const message = await response.text();
